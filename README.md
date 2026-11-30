@@ -1,7 +1,15 @@
 # NoteHub
 
-![image](https://github.com/LohitoBurrito/NotesApp/assets/110351173/76584682-2107-4181-a438-35a25593da4b)
+A student notes sharing prototype by Lohit Muralidharan and Aditya Patel. The repository contains a React and TypeScript client, a Django REST API backed by SQLite, and a separate Express comments prototype. The client also uses Firebase services.
 
-#### This is a webapp created with the purpose of providing college students with extra sets of notes by allowing other college students to open source their own notes. The tech stack that is used on this is Django REST, NodeJS, ExpressJS, React TypeScript, Firebase, and SQLite3. Django has an amazing User Authentication and Searlization libraries with Django REST, and ExpressJS is a very simple backend that I used for tasks like comment section and uploading of notes to NoteHub. Firebase also has a lot of free tools like Firestore and Firebase cloud console which can be used to upload images as links compared to storing images as blobs on realtime database. Storing images as blobs is very time consuming to send to client side and it is inefficient because it takes a lot of resources.
+## Status
 
-Credits - Lohit Muralidharan, Aditya Patel
+This is an unfinished historical prototype. The Express comment routes return HTTP 501 because their handlers are unimplemented. The Django API stores user passwords as plain text and exposes user records, so it is unsuitable for real accounts or public deployment. The checked-in database contains development records. Use only disposable local data.
+
+## Local development
+
+- The client is in `client/`. Its existing lockfile describes its Node dependencies. Configure the `REACT_APP_*` Firebase values referenced in `client/src/web/Firebase/Firebase.ts`, then run `npm ci` and `npm start` in that directory.
+- The Django API is in `server/` and is called by the client at `http://127.0.0.1:8000`. It imports Django and Django REST Framework, but this repository does not record their versions or provide a Python dependency lockfile. With compatible dependencies installed, run `python manage.py migrate` and `python manage.py runserver` in that directory. Use a fresh local SQLite database rather than real account data.
+- The Express prototype is in `server2/`. Run `npm ci` and `node server.js` in that directory to start it on port 4000. Its comment operations are placeholders.
+
+Firebase configuration and access to an appropriately configured Firebase project are required for client features that use Firestore or Storage. Full application behavior depends on that external service and was not verified by the local server startup check.
