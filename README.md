@@ -4,7 +4,7 @@ A student notes sharing prototype by Lohit Muralidharan and Aditya Patel. The re
 
 ## Status
 
-This is an unfinished historical prototype. The Express comment routes return HTTP 501 because their handlers are unimplemented. The Django API stores user passwords as plain text and exposes user records, so it is unsuitable for real accounts or public deployment. The checked-in database contains development records. Use only disposable local data.
+This is an unfinished historical prototype. The Express comment routes return HTTP 501 because their handlers are unimplemented. The Django API stores user passwords as plain text and exposes user records, so it is unsuitable for real accounts or public deployment. The previously committed database has been removed from the current version, but remains in Git history. Use only disposable local data.
 
 ## Local development
 
